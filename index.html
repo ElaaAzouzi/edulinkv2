@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edulink is the collaborative edtech platform connecting Tunisian students and teachers. Share verified notes and study resources, and earn EduPoints and rewards for your contributions.">
+    <title>Edulink | Collaborative Academic Resource Hub</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://edulink.tn/">
+    <meta property="og:title" content="Edulink | Collaborative Academic Resource Hub">
+    <meta property="og:description" content="Connecting minds, empowering futures. Earn EduPoints and redeem rewards for sharing your study materials across Tunisia.">
+    <meta property="og:image" content="https://edulink.tn/assets/og-image.png">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://edulink.tn/">
+    <meta property="twitter:title" content="Edulink | Collaborative Academic Resource Hub">
+    <meta property="twitter:description" content="Connecting minds, empowering futures. Earn EduPoints and redeem rewards for sharing your study materials across Tunisia.">
+    <meta property="twitter:image" content="https://edulink.tn/assets/og-image.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" aria-label="Edulink Home">
+                <svg class="owl-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 50 12 C 30 12, 22 28, 22 55 C 22 75, 34 88, 50 88 C 66 88, 78 75, 78 55 C 78 28, 70 12, 50 12 Z" fill="#1B2A63" />
+                    <path d="M 50 45 C 38 45, 30 55, 30 68 C 30 75, 38 82, 50 82 C 62 82, 70 75, 70 68 C 70 55, 62 45, 50 45 Z" fill="#D6EAE4" />
+                    <circle cx="50" cy="55" r="3" fill="#4FAE9B" />
+                    <circle cx="42" cy="65" r="2.5" fill="#1F6F5C" />
+                    <circle cx="58" cy="65" r="2.5" fill="#1F6F5C" />
+                    <line x1="50" y1="55" x2="50" y2="72" stroke="#1F6F5C" stroke-width="1.5" />
+                    <line x1="50" y1="62" x2="42" y2="65" stroke="#1F6F5C" stroke-width="1.5" />
+                    <line x1="50" y1="62" x2="58" y2="65" stroke="#1F6F5C" stroke-width="1.5" />
+                    <path d="M 50 22 C 40 22, 34 16, 34 16 L 34 26 C 34 32, 42 38, 50 38 C 58 38, 66 32, 66 26 L 66 16 C 66 16, 60 22, 50 22 Z" fill="#4FAE9B" />
+                    <circle cx="41" cy="30" r="8" fill="#1B2A63" />
+                    <circle cx="41" cy="30" r="5" fill="#FFFFFF" />
+                    <circle cx="41" cy="30" r="2.5" fill="#4FAE9B" />
+                    <circle cx="59" cy="30" r="8" fill="#1B2A63" />
+                    <circle cx="59" cy="30" r="5" fill="#FFFFFF" />
+                    <circle cx="59" cy="30" r="2.5" fill="#4FAE9B" />
+                    <polygon points="50,32 46,38 54,38" fill="#1F6F5C" />
+                    <path d="M 34 26 L 26 26 C 24 26, 24 36, 28 36" fill="none" stroke="#4FAE9B" stroke-width="1.5" />
+                    <circle cx="28" cy="36" r="2" fill="#4FAE9B" />
+                    <path d="M 66 26 L 74 26 C 76 26, 76 36, 72 36" fill="none" stroke="#4FAE9B" stroke-width="1.5" />
+                    <circle cx="72" cy="36" r="2" fill="#4FAE9B" />
+                </svg>
+                <span class="logo-text">Edu<span class="logo-highlight">link</span></span>
+            </a>
+            <!-- Desktop Links -->
+            <nav class="nav-links-wrapper" id="navLinks">
+                <ul class="nav-links">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#audiences" class="nav-link">Audience</a></li>
+                    <li><a href="#impact" class="nav-link">Impact</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Actions Header Button -->
+            <div class="nav-actions" id="navActions">
+                <a href="#catalog" class="btn btn-text">Browse Catalog</a>
+                <button type="button" class="btn btn-text" data-auth-open="login">Log In</button>
+                <button type="button" class="btn btn-nav-cta" data-auth-open="signup">Get Started</button>
+            </div>
+            <!-- Hamburger Button -->
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+    <!-- Main Content Grid -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <div class="hero-text-content">
+                    <span class="hero-badge">Connecting Minds, Empowering Futures</span>
+                    <h1 class="hero-title">Unlocking Tunisian Academic Potential, <span class="teal-gradient">Together</span>.</h1>
+                    <p class="hero-subtitle">
+                        Edulink is a collaborative learning network where high schoolers, university students, and educators share structured study resources, access verified exam preparation sheets, and earn EduPoints for every contribution.
+                    </p>
+                    <div class="hero-cta-group">
+                        <button type="button" class="btn btn-primary" data-auth-open="signup">Join for Free</button>
+                        <a href="#features" class="btn btn-outline">Explore Features</a>
+                    </div>
+                    <div class="hero-credits">
+                        <span>Designed by:</span> Elaa Azouzi • Sarra Alioua • Nouha Boukhris • Mariem Chammem
+                    </div>
+                </div>
+                <!-- Interactive Hero Dashboard Mockup -->
+                <div class="hero-visual-content">
+                    <div class="dashboard-mockup">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="title">Edulink Dashboard</span>
+                        </div>
+                        <div class="mockup-body">
+                            <!-- Visual Catalog -->
+                            <div class="mock-panel catalog-panel">
+                                <span class="panel-tag">Trending Catalog</span>
+                                <div class="catalog-item">
+                                    <div class="avatar-circle green">PQ</div>
+                                    <div class="item-details">
+                                        <div class="item-title">Physique Quantique - Tome 1</div>
+                                        <div class="item-meta">Université de Tunis • PDF</div>
+                                    </div>
+                                    <div class="item-badge-price">⭐ Featured</div>
+                                </div>
+                                <div class="catalog-item">
+                                    <div class="avatar-circle navy">AA</div>
+                                    <div class="item-details">
+                                        <div class="item-title">Algorithmique Avancée</div>
+                                        <div class="item-meta">INSAT • Fiche de révision</div>
+                                    </div>
+                                    <div class="item-badge-price free">Free Download</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contributor Widget -->
+                            <div class="mock-panel contributor-panel">
+                                <div class="contributor-profile">
+                                    <div class="contributor-avatar"></div>
+                                    <div>
+                                        <div class="contributor-name">Elaa Azouzi</div>
+                                        <div class="contributor-rating">⭐ 4.9 • 🥇 Gold Contributor</div>
+                                    </div>
+                                </div>
+                                <div class="earnings-chart-container">
+                                    <span class="chart-label">EduPoints This Month</span>
+                                    <span class="chart-val">+140 pts</span>
+                                    <!-- Simple SVG Graph -->
+                                    <svg viewBox="0 0 200 60" class="earnings-svg">
+                                        <path d="M 0 50 Q 40 40 80 45 T 160 15 T 200 5" fill="none" stroke="#4FAE9B" stroke-width="3" stroke-linecap="round" />
+                                        <path d="M 0 50 Q 40 40 80 45 T 160 15 T 200 5 L 200 60 L 0 60 Z" fill="url(#chartGrad)" opacity="0.15" />
+                                        <defs>
+                                            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#4FAE9B"/>
+                                                <stop offset="100%" stop-color="#4FAE9B" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PROBLEMS GRID SECTION -->
+        <section class="problem-section" id="problem">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">The Learning Gap</span>
+                    <h2 class="section-title">Why Traditional Academic Sharing Falls Short</h2>
+                    <p class="section-subtitle max-width-600">
+                        Tunisian students invest hours creating review files and studying, yet the educational system struggles with scattered resources and isolated loops.
+                    </p>
+                </div>
+                <div class="modern-grid-4">
+                    <!-- Problem 1 -->
+                    <div class="problem-card">
+                        <div class="problem-icon">📁</div>
+                        <h3>Scattered Content</h3>
+                        <p>Academic files, past exams, and summary sheets remain fragmented across informal messaging groups, external drives, and physical copies.</p>
+                    </div>
+                    <!-- Problem 2 -->
+                    <div class="problem-card">
+                        <div class="problem-icon">🔄</div>
+                        <h3>Duplicated Student Effort</h3>
+                        <p>Generations of high school and college students write down summaries and worksheets from scratch, duplicating hard work that is later lost.</p>
+                    </div>
+                    <!-- Problem 3 -->
+                    <div class="problem-card">
+                        <div class="problem-icon">🕸️</div>
+                        <h3>Informal Network Barriers</h3>
+                        <p>Accessing the best revision guides and exam tips depends heavily on personal networks and senior contacts, leaving many students isolated.</p>
+                    </div>
+                    <!-- Problem 4 -->
+                    <div class="problem-card">
+                        <div class="problem-icon">💡</div>
+                        <h3>Unvalued Expertise</h3>
+                        <p>Dedicated peer-tutors, top students, and teachers spend hours drafting resources with no channel to distribute them or be recognized for their value.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- HOW IT WORKS SECTION (Interactive Switcher Layout) -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">How It Works</span>
+                    <h2 class="section-title">From Learning Sessions to EduPoints & Rewards</h2>
+                    <p class="section-subtitle max-width-600">
+                        Edulink connects students and teachers in a single web flow, making files accessible and every contribution rewarding.
+                    </p>
+                </div>
+                <div class="interactive-switcher-grid">
+                    <!-- Left: Interactive Toggle Steps -->
+                    <div class="switcher-steps-column">
+                        <!-- Step 1 -->
+                        <div class="step-toggle-card active" data-step="1">
+                            <span class="step-num">01</span>
+                            <div class="step-text">
+                                <h3>Create Your Smart Profile</h3>
+                                <p>Provide details on your high school major, college studies, or teaching field. Edulink configures a personalized catalog filter automatically.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="step-toggle-card" data-step="2">
+                            <span class="step-num">02</span>
+                            <div class="step-text">
+                                <h3>Browse & Share Resources</h3>
+                                <p>Search verified academic files, past test series, and notes. Upload your summary documents to make them available to the community.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="step-toggle-card" data-step="3">
+                            <span class="step-num">03</span>
+                            <div class="step-text">
+                                <h3>Earn EduPoints & Redeem Rewards</h3>
+                                <p>Publish your resources and earn EduPoints for approved uploads, unique downloads, and positive ratings. Redeem your points anytime from the reward catalog.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right: Live Mockup Screen Updates via JS -->
+                    <div class="switcher-preview-column">
+                        <div class="screen-frame">
+                            <div class="screen-top-bar">
+                                <span class="screen-signal">Edulink Mobile UI</span>
+                            </div>
+                            
+                            <!-- Panel 1: Smart Profile Page -->
+                            <div class="screen-content active" id="screen-panel-1">
+                                <div class="screen-profile-header">
+                                    <div class="screen-profile-avatar">S</div>
+                                    <div class="screen-profile-title">Sarra Alioua</div>
+                                    <div class="screen-profile-school">IPEIT • Classes Préparatoires</div>
+                                </div>
+                                <div class="screen-profile-list">
+                                    <span class="screen-badge-mini">Mathématiques</span>
+                                    <span class="screen-badge-mini">Physique</span>
+                                    <span class="screen-badge-mini">SI</span>
+                                </div>
+                                <div class="screen-stats-grid">
+                                    <div class="screen-stat-box">
+                                        <strong>12</strong>
+                                        <span>Shared Files</span>
+                                    </div>
+                                    <div class="screen-stat-box">
+                                        <strong>4.9 ★</strong>
+                                        <span>Rating</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Panel 2: Document Catalog Page -->
+                            <div class="screen-content" id="screen-panel-2">
+                                <div class="screen-catalog-search">
+                                    <div class="search-input-sim">🔍 Search "Physique"...</div>
+                                </div>
+                                <div class="catalog-mini-card">
+                                    <div class="catalog-mini-title">Résumé Thermodynamique</div>
+                                    <div class="catalog-mini-author">Par Nouha B.</div>
+                                    <div class="catalog-mini-footer">
+                                        <span>⭐️ 4.8</span>
+                                        <span class="price-tag free">Free Download</span>
+                                    </div>
+                                </div>
+                                <div class="catalog-mini-card">
+                                    <div class="catalog-mini-title">Correction Algebre 2025</div>
+                                    <div class="catalog-mini-author">Par Mariem C.</div>
+                                    <div class="catalog-mini-footer">
+                                        <span>⭐️ 5.0</span>
+                                        <span class="price-tag free">Free Download</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Panel 3: EduPoints Board Page -->
+                            <div class="screen-content" id="screen-panel-3">
+                                <div class="wallet-header">
+                                    <span>EduPoints Balance</span>
+                                    <h2>185 pts</h2>
+                                </div>
+                                <div class="recent-transactions">
+                                    <div class="transaction-label">Recent Activity</div>
+                                    <div class="transaction-item">
+                                        <span>Fiche Analyse (Unique Download)</span>
+                                        <strong>+2 pts</strong>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <span>Sujet Corrigé (Approved Upload)</span>
+                                        <strong>+20 pts</strong>
+                                    </div>
+                                </div>
+                                <div class="withdraw-button">Redeem Rewards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- AUDIENCE VALUE PROPS SECTION -->
+        <section class="audiences-section" id="audiences">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">Target Audience</span>
+                    <h2 class="section-title">Designed for Learners & Content Creators</h2>
+                    <p class="section-subtitle max-width-600">
+                        Edulink connects learners seeking high-quality academic support with peers and educators who want recognition and rewards for their work.
+                    </p>
+                </div>
+                <div class="audience-grid-2">
+                    <!-- Learner Box -->
+                    <div class="audience-box student-theme">
+                        <div class="box-icon">🎓</div>
+                        <span class="box-badge">Primary Target</span>
+                        <h3>For Students & Learners</h3>
+                        <p class="box-intro">Get structured, affordable, and personalized preparation materials to excel in your studies.</p>
+                        <ul class="benefit-list">
+                            <li><strong>Immediate File Access:</strong> Downoad exam sheets, summaries, and guides prepared by peer students who recently passed.</li>
+                            <li><strong>Smart Major-Matching:</strong> Avoid search confusion. Your profile matches your course codes and major requirements.</li>
+                            <li><strong>Low-Cost Education:</strong> Buy only what you need (pay per summary) or browse free community folders.</li>
+                        </ul>
+                    </div>
+                    <!-- Creator Box -->
+                    <div class="audience-box teacher-theme">
+                        <div class="box-icon">💼</div>
+                        <span class="box-badge creator">Secondary Target</span>
+                        <h3>For Tutors, Students & Teachers</h3>
+                        <p class="box-intro">Publish structured curriculum files, support the community, and build lasting recognition as a top contributor.</p>
+                        <ul class="benefit-list">
+                            <li><strong>Turn Effort into EduPoints:</strong> Earn points for study outlines, exercises, and exams you have already prepared.</li>
+                            <li><strong>Scalable Personal Brand:</strong> Establish rating stars, badges, and leaderboard rank to grow your tutoring name across secondary schools.</li>
+                            <li><strong>Structured Distribution:</strong> Let Edulink host, verify, and secure downloads, managing file delivery for you.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- EDUPOINTS SYSTEM SECTION -->
+        <section class="pricing-section" id="pricing">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">How EduPoints Work</span>
+                    <h2 class="section-title">Contributions Earn Points, Not Cash</h2>
+                    <p class="section-subtitle max-width-600">
+                        Edulink is completely free to use. Every document is free to download — contributors are rewarded with EduPoints instead of money, redeemable for real rewards.
+                    </p>
+                </div>
+                <div class="pricing-cards-grid">
+                    <!-- Card 1 -->
+                    <div class="price-tier-card">
+                        <h3>Earn EduPoints</h3>
+                        <div class="tier-number">100% Free</div>
+                        <p class="tier-desc">No fees, ever — for anyone</p>
+                        <p>Upload approved resources, get unique downloads, and receive positive ratings to earn EduPoints. Featured and verified resources earn bonus points.</p>
+                    </div>
+                    <!-- Card 2 - Filled/Highlight -->
+                    <div class="price-tier-card highlight">
+                        <span class="tier-badge">Most Popular</span>
+                        <h3>Redeem Rewards</h3>
+                        <div class="tier-number">Reward Catalog</div>
+                        <p class="tier-desc">Books, tech, vouchers & more</p>
+                        <p>Spend your EduPoints on books, school supplies, USB drives, calculators, gift cards, partner discounts, printing vouchers, merchandise, and online courses.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="price-tier-card">
+                        <h3>Grow & Get Recognized</h3>
+                        <div class="tier-number">Bronze → Platinum</div>
+                        <p class="tier-desc">Badges, streaks & leaderboards</p>
+                        <p>Climb contributor levels, unlock achievement badges, keep an upload streak alive, and see your rank on the community leaderboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SDG IMPACT SECTION -->
+        <section class="impact-section" id="impact">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">Social Impact</span>
+                    <h2 class="section-title">Supporting UN Sustainable Development Goals</h2>
+                    <p class="section-subtitle max-width-600">
+                        Edulink aligns with global United Nations metrics to foster Decent Work, Innovation, and Resource Efficiency inside Tunisia.
+                    </p>
+                </div>
+                <div class="sdg-grid-container">
+                    <!-- SDG 8 -->
+                    <div class="sdg-card-item">
+                        <div class="sdg-card-header sdg-8-bg">
+                            <span class="sdg-num-badge">8</span>
+                            <h3>Decent Work & Growth</h3>
+                        </div>
+                        <div class="sdg-card-body">
+                            <p>Rewards youth and university students for meaningful academic contributions with EduPoints and tangible rewards, recognizing their effort and growth.</p>
+                        </div>
+                    </div>
+                    <!-- SDG 9 -->
+                    <div class="sdg-card-item">
+                        <div class="sdg-card-header sdg-9-bg">
+                            <span class="sdg-num-badge">9</span>
+                            <h3>Industry & Infrastructure</h3>
+                        </div>
+                        <div class="sdg-card-body">
+                            <p>Builds a resilient, digital educational infrastructure in Tunisia, enabling mobile accessibility in high schools and colleges.</p>
+                        </div>
+                    </div>
+                    <!-- SDG 11 -->
+                    <div class="sdg-card-item">
+                        <div class="sdg-card-header sdg-11-bg">
+                            <span class="sdg-num-badge">11</span>
+                            <h3>Sustainable Communities</h3>
+                        </div>
+                        <div class="sdg-card-body">
+                            <p>Bridges the resources gap between regional cities and urban centers, ensuring equal access to academic materials for all governorates.</p>
+                        </div>
+                    </div>
+                    <!-- SDG 12 -->
+                    <div class="sdg-card-item">
+                        <div class="sdg-card-header sdg-12-bg">
+                            <span class="sdg-num-badge">12</span>
+                            <h3>Responsible Consumption</h3>
+                        </div>
+                        <div class="sdg-card-body">
+                            <p>Reuses academic material and outlines digitally, decreasing paper consumption, textbook waste, and printing overheads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FAQ SECTION -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-badge">FAQ</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Everything you need to know about files, EduPoints, and accounts.</p>
+                </div>
+                <div class="faq-accordion-grid">
+                    <div class="faq-item">
+                        <h4>How is resource quality verified?</h4>
+                        <p>Every upload is reviewed by moderators before it goes live and starts earning EduPoints. Duplicate submissions are automatically detected and don't earn points. Community ratings keep the directory high-quality.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Can I convert EduPoints into money?</h4>
+                        <p>No. EduPoints are a virtual recognition currency and can never be exchanged for cash — they can only be redeemed for items in the Reward Catalog, like books, tech, vouchers, and courses.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Is there a cost to register?</h4>
+                        <p>No, registering is free. You can browse the community catalog, download resources, and set up your student/teacher profile without a subscription.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Can high schoolers earn EduPoints too?</h4>
+                        <p>Yes. Excellent high school students (Baccalauréat summaries, review folders, math files) can publish resources and earn EduPoints just like university students and teachers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="container grid-2">
+                <div class="contact-left-panel">
+                    <span class="section-badge">Get in Touch</span>
+                    <h2>Ready to Share, Learn, and Earn?</h2>
+                    <p>
+                        Join thousands of Tunisian pupils, students, and educators. Create an account, browse quality studies, or start earning EduPoints and rewards today.
+                    </p>
+                    <div class="contact-methods">
+                        <div class="method-row">
+                            <span class="icon">✉️</span>
+                            <div>
+                                <strong>Contact Email</strong>
+                                <a href="mailto:contact@edulink.tn">contact@edulink.tn</a>
+                            </div>
+                        </div>
+                        <div class="method-row">
+                            <span class="icon">📍</span>
+                            <div>
+                                <strong>Platform Presence</strong>
+                                <span>Tunis, Tunisia • Online nationwide</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="credits-footer-text">
+                        <strong>Edulink Founding Team:</strong><br>
+                        Elaa Azouzi • Sarra Alioua • Nouha Boukhris • Mariem Chammem
+                    </div>
+                </div>
+                <!-- Sleek Contact Form Card -->
+                <div class="contact-right-panel">
+                    <div class="form-card">
+                        <h3>Send us a message</h3>
+                        <form id="contactForm" novalidate>
+                            <!-- Configured Web3Forms access key -->
+                            <input type="hidden" name="access_key" value="59dd8ecb-bde0-4953-a42b-5b3d3794f50c">
+                            <input type="hidden" name="subject" value="New Contact Form Submission - Edulink">
+                            <input type="checkbox" name="botcheck" id="" style="display: none;">
+                            <div class="form-group">
+                                <label for="formName">Full Name</label>
+                                <input type="text" id="formName" placeholder="Elaa Azouzi" required>
+                                <span class="error-msg">Please enter your name.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="formEmail">Email Address</label>
+                                <input type="email" id="formEmail" placeholder="elaa@edulink.tn" required>
+                                <span class="error-msg">Please enter a valid email.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="formMessage">Message</label>
+                                <textarea id="formMessage" rows="4" placeholder="How can we help you collaborate?" required></textarea>
+                                <span class="error-msg">Please write your message.</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+                        </form>
+                        <div class="form-success-alert" id="formSuccess">
+                            <h4>Message Sent Successfully!</h4>
+                            <p>Thank you for reaching out to the Edulink team. We will get back to you shortly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="f-logo">Edu<span class="logo-highlight">link</span></span>
+                <p>Connecting Minds, Empowering Futures.</p>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2026 Edulink. All rights reserved. Supporting academic growth across Tunisia.</p>
+            </div>
+        </div>
+    </footer>
+ 
+    <!-- ===================== AUTH MODAL (Sign Up / Log In) ===================== -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <button type="button" class="auth-close" id="authClose" aria-label="Close">&times;</button>
+ 
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="signup" id="tabSignup">Sign Up</button>
+                <button type="button" class="auth-tab" data-tab="login" id="tabLogin">Log In</button>
+            </div>
+ 
+            <!-- SIGN UP PANEL -->
+            <div class="auth-panel active" id="panel-signup">
+                <h3 id="authModalTitle">Create your Edulink account</h3>
+                <p class="auth-subtitle">Free forever. Start browsing or sharing resources in seconds.</p>
+ 
+                <div class="auth-role-toggle" id="signupRoleToggle">
+                    <button type="button" class="role-btn active" data-role="student">🎓 Student</button>
+                    <button type="button" class="role-btn" data-role="teacher">💼 Tutor / Teacher</button>
+                </div>
+ 
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label for="suName">Full Name</label>
+                        <input type="text" id="suName" name="name" autocomplete="name" placeholder="Elaa Azouzi" required>
+                        <span class="error-msg">Please enter your full name.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suEmail">Email Address</label>
+                        <input type="email" id="suEmail" name="username" autocomplete="username" placeholder="elaa@edulink.tn" required>
+                        <span class="error-msg">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suSchool">School / University</label>
+                        <input type="text" id="suSchool" name="organization" autocomplete="organization" placeholder="INSAT, IPEIT, Lycée Pilote..." required>
+                        <span class="error-msg">Please tell us where you study or teach.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suPassword">Password</label>
+                        <input type="password" id="suPassword" name="new-password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+                        <span class="error-msg">Password must be at least 8 characters.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suPasswordConfirm">Confirm Password</label>
+                        <input type="password" id="suPasswordConfirm" name="confirm-password" autocomplete="new-password" placeholder="Re-enter your password" required>
+                        <span class="error-msg">Passwords do not match.</span>
+                    </div>
+                    <div class="auth-form-note">
+                        <span class="auth-alert" id="signupAlert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+ 
+                <p class="auth-switch-text">Already have an account? <button type="button" class="auth-switch-link" data-switch="login">Log in</button></p>
+            </div>
+ 
+            <!-- LOG IN PANEL -->
+            <div class="auth-panel" id="panel-login">
+                <h3>Welcome back</h3>
+                <p class="auth-subtitle">Log in to access your catalog, uploads, and EduPoints.</p>
+ 
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="liEmail">Email Address</label>
+                        <input type="email" id="liEmail" name="username" autocomplete="username" placeholder="elaa@edulink.tn" required>
+                        <span class="error-msg">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="liPassword">Password</label>
+                        <input type="password" id="liPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+                        <span class="error-msg">Please enter your password.</span>
+                    </div>
+                    <div class="auth-form-note">
+                        <span class="auth-alert" id="loginAlert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                </form>
+ 
+                <p class="auth-switch-text">New to Edulink? <button type="button" class="auth-switch-link" data-switch="signup">Create an account</button></p>
+            </div>
+ 
+            <!-- SUCCESS PANEL (shown briefly after signup/login, then closes) -->
+            <div class="auth-panel" id="panel-success">
+                <div class="auth-success-icon">✓</div>
+                <h3 id="authSuccessTitle">You're all set!</h3>
+                <p class="auth-subtitle" id="authSuccessText">Welcome to Edulink.</p>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
+ 

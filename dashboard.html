@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Edulink account — browse the catalog, upload resources, earn EduPoints, and redeem rewards.">
+    <title>My Account | Edulink</title>
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Navigation Bar (same structure as index.html so script.js works unchanged) -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="Edulink Home">
+                <svg class="owl-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 50 12 C 30 12, 22 28, 22 55 C 22 75, 34 88, 50 88 C 66 88, 78 75, 78 55 C 78 28, 70 12, 50 12 Z" fill="#1B2A63" />
+                    <path d="M 50 45 C 38 45, 30 55, 30 68 C 30 75, 38 82, 50 82 C 62 82, 70 75, 70 68 C 70 55, 62 45, 50 45 Z" fill="#D6EAE4" />
+                    <circle cx="50" cy="55" r="3" fill="#4FAE9B" />
+                    <circle cx="42" cy="65" r="2.5" fill="#1F6F5C" />
+                    <circle cx="58" cy="65" r="2.5" fill="#1F6F5C" />
+                    <line x1="50" y1="55" x2="50" y2="72" stroke="#1F6F5C" stroke-width="1.5" />
+                    <line x1="50" y1="62" x2="42" y2="65" stroke="#1F6F5C" stroke-width="1.5" />
+                    <line x1="50" y1="62" x2="58" y2="65" stroke="#1F6F5C" stroke-width="1.5" />
+                    <path d="M 50 22 C 40 22, 34 16, 34 16 L 34 26 C 34 32, 42 38, 50 38 C 58 38, 66 32, 66 26 L 66 16 C 66 16, 60 22, 50 22 Z" fill="#4FAE9B" />
+                    <circle cx="41" cy="30" r="8" fill="#1B2A63" />
+                    <circle cx="41" cy="30" r="5" fill="#FFFFFF" />
+                    <circle cx="41" cy="30" r="2.5" fill="#4FAE9B" />
+                    <circle cx="59" cy="30" r="8" fill="#1B2A63" />
+                    <circle cx="59" cy="30" r="5" fill="#FFFFFF" />
+                    <circle cx="59" cy="30" r="2.5" fill="#4FAE9B" />
+                    <polygon points="50,32 46,38 54,38" fill="#1F6F5C" />
+                    <path d="M 34 26 L 26 26 C 24 26, 24 36, 28 36" fill="none" stroke="#4FAE9B" stroke-width="1.5" />
+                    <circle cx="28" cy="36" r="2" fill="#4FAE9B" />
+                    <path d="M 66 26 L 74 26 C 76 26, 76 36, 72 36" fill="none" stroke="#4FAE9B" stroke-width="1.5" />
+                    <circle cx="72" cy="36" r="2" fill="#4FAE9B" />
+                </svg>
+                <span class="logo-text">Edu<span class="logo-highlight">link</span></span>
+            </a>
+            <nav class="nav-links-wrapper" id="navLinks">
+                <ul class="nav-links">
+                    <li><a href="index.html#features" class="nav-link">Features</a></li>
+                    <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions" id="navActions">
+                <a href="index.html" class="btn btn-text">Back to Site</a>
+                <button type="button" class="btn btn-text" data-auth-open="login">Log In</button>
+                <button type="button" class="btn btn-nav-cta" data-auth-open="signup">Get Started</button>
+            </div>
+            <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+ 
+    <main>
+        <!-- GUARD: shown only if nobody is logged in -->
+        <section class="dash-guard-section" id="dashGuard">
+            <div class="container dash-guard-card">
+                <div class="box-icon">🔒</div>
+                <h2>You need to be logged in</h2>
+                <p>Create a free account or log in to browse the catalog, upload resources, and earn EduPoints.</p>
+                <div class="hero-cta-group" style="justify-content:center;">
+                    <button type="button" class="btn btn-primary" data-auth-open="signup">Create Account</button>
+                    <button type="button" class="btn btn-outline" data-auth-open="login">Log In</button>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- DASHBOARD: shown only when logged in -->
+        <section class="dash-section" id="dashApp" style="display:none;">
+            <div class="container">
+                <!-- Welcome header -->
+                <div class="dash-header">
+                    <div class="dash-header-user">
+                        <div class="dash-avatar" id="dashAvatar">E</div>
+                        <div>
+                            <h1 id="dashWelcome">Welcome back</h1>
+                            <p class="dash-subtitle" id="dashRoleSchool">Student</p>
+                        </div>
+                    </div>
+                    <div class="dash-header-right">
+                        <div class="notif-wrap">
+                            <button type="button" class="notif-bell" id="notifBell" aria-label="Notifications">
+                                🔔<span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+                            </button>
+                            <div class="notif-dropdown" id="notifDropdown"></div>
+                        </div>
+                        <div class="dash-wallet-chip" id="dashPointsChip">
+                            <span>EduPoints Balance</span>
+                            <strong id="dashWalletMini">0 pts</strong>
+                            <span class="dash-level-badge" id="dashLevelBadge">🥉 Bronze</span>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- Tabs -->
+                <div class="dash-tabs">
+                    <button type="button" class="dash-tab active" data-dashtab="catalog">📚 Catalog</button>
+                    <button type="button" class="dash-tab" data-dashtab="documents">📁 My Documents</button>
+                    <button type="button" class="dash-tab" data-dashtab="rewards">🎁 Rewards</button>
+                    <button type="button" class="dash-tab" data-dashtab="marketplace">🛒 Marketplace</button>
+                    <button type="button" class="dash-tab" data-dashtab="achievements">🏅 Achievements</button>
+                    <button type="button" class="dash-tab" data-dashtab="leaderboard">📊 Leaderboard</button>
+                    <button type="button" class="dash-tab" data-dashtab="premium">💎 Premium</button>
+                    <button type="button" class="dash-tab" data-dashtab="institution">🏫 Institution</button>
+                    <button type="button" class="dash-tab" data-dashtab="recruiting">🧑‍💼 Recruiting</button>
+                    <button type="button" class="dash-tab" data-dashtab="moderation">🛡️ Admin Panel</button>
+                </div>
+ 
+                <!-- CATALOG PANEL -->
+                <div class="dash-panel active" id="dashPanel-catalog">
+                    <div class="announce-bar" id="catalogAnnouncements"></div>
+                    <div class="ad-banner" id="catalogAdBanner" style="display:none;"></div>
+                    <p class="catalog-limit-bar" id="catalogLimitBar" style="display:none;"></p>
+                    <div class="dash-panel-toolbar">
+                        <input type="text" id="catalogSearch" class="dash-search-input" placeholder="🔍 Search by title, subject, or author...">
+                        <div class="catalog-filters">
+                            <select id="catalogSort" class="catalog-filter-select">
+                                <option value="newest">Newest</option>
+                                <option value="downloads">Most Downloaded</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                            <select id="catalogSubjectFilter" class="catalog-filter-select"></select>
+                            <select id="catalogTypeFilter" class="catalog-filter-select"></select>
+                            <span class="filter-hint" id="catalogFilterHint">💎 Advanced filters are a Premium feature</span>
+                        </div>
+                    </div>
+                    <div class="dash-catalog-grid" id="catalogGrid">
+                        <!-- populated by dashboard.js -->
+                    </div>
+                    <p class="dash-empty-state" id="catalogEmpty" style="display:none;">No resources match your search.</p>
+                </div>
+ 
+                <!-- MY DOCUMENTS PANEL -->
+                <div class="dash-panel" id="dashPanel-documents">
+                    <div class="dash-upload-card">
+                        <h3>Upload a new resource</h3>
+                        <p class="auth-subtitle">Share a summary, exam sheet, or guide with the community. Once approved, you'll earn EduPoints for the upload — plus more every time someone downloads or rates it.</p>
+                        <form id="uploadForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="upTitle">Title</label>
+                                    <input type="text" id="upTitle" placeholder="Résumé Chimie Organique" required>
+                                    <span class="error-msg">Please give your resource a title.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="upSubject">Subject</label>
+                                    <input type="text" id="upSubject" placeholder="Chimie, Maths, SI..." required>
+                                    <span class="error-msg">Please add a subject.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="upType">Resource Type</label>
+                                    <select id="upType" required>
+                                        <option value="">Select type...</option>
+                                        <option value="Fiche de révision">Fiche de révision</option>
+                                        <option value="Résumé">Résumé</option>
+                                        <option value="Sujet Corrigé">Sujet Corrigé</option>
+                                        <option value="Cours Complet">Cours Complet</option>
+                                        <option value="Exercices">Exercices</option>
+                                    </select>
+                                    <span class="error-msg">Please choose a resource type.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="upFile">File</label>
+                                <input type="file" id="upFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" required>
+                                <span class="error-msg">Please attach a file.</span>
+                                <p class="dash-file-hint">PDF, Word, PowerPoint, or image. Files under 2 MB are stored for demo download; larger files are listed by name only.</p>
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="uploadAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Resource</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">My Uploads</h3>
+                    <div class="dash-catalog-grid" id="myUploadsGrid"></div>
+                    <p class="dash-empty-state" id="myUploadsEmpty" style="display:none;">You haven't uploaded anything yet.</p>
+ 
+                    <h3 class="dash-list-title">My Library</h3>
+                    <div class="dash-catalog-grid" id="myLibraryGrid"></div>
+                    <p class="dash-empty-state" id="myLibraryEmpty" style="display:none;">Nothing downloaded yet — browse the catalog to get started.</p>
+                </div>
+ 
+                <!-- REWARDS PANEL -->
+                <div class="dash-panel" id="dashPanel-rewards">
+                    <div class="dash-rewards-header">
+                        <div>
+                            <h3>Reward Catalog</h3>
+                            <p class="auth-subtitle">Redeem your EduPoints for real rewards. Points can never be converted to cash.</p>
+                        </div>
+                        <div class="dash-wallet-chip">
+                            <span>Available</span>
+                            <strong id="rewardsBalance">0 pts</strong>
+                        </div>
+                    </div>
+                    <div class="reward-grid" id="rewardsGrid"></div>
+ 
+                    <h3 class="dash-list-title">Redemption History</h3>
+                    <div class="dash-transactions-list" id="redemptionHistory"></div>
+                    <p class="dash-empty-state" id="redemptionEmpty" style="display:none;">No redemptions yet.</p>
+                </div>
+ 
+                <!-- ACHIEVEMENTS PANEL -->
+                <div class="dash-panel" id="dashPanel-achievements">
+                    <div class="level-track" id="levelTrack"></div>
+                    <h3 class="dash-list-title">Achievements</h3>
+                    <div class="achievement-grid" id="achievementsGrid"></div>
+                </div>
+ 
+                <!-- LEADERBOARD PANEL -->
+                <div class="dash-panel" id="dashPanel-leaderboard">
+                    <h3 class="dash-list-title" style="margin-top:0;">Top Contributors</h3>
+                    <div class="leaderboard-list" id="leaderboardList"></div>
+                </div>
+ 
+                <!-- PREMIUM SUBSCRIPTION PANEL -->
+                <div class="dash-panel" id="dashPanel-premium">
+                    <div id="premiumStatus"></div>
+                    <h3 class="dash-list-title" style="margin-top:2rem;">Plans</h3>
+                    <p class="auth-subtitle">Simulated checkout for this demo — no real payment is processed.</p>
+                    <div class="premium-plans-grid" id="premiumPlansGrid"></div>
+ 
+                    <h3 class="dash-list-title">Free vs Premium</h3>
+                    <div class="benefits-table" id="premiumBenefitsTable"></div>
+                </div>
+ 
+                <!-- MARKETPLACE PANEL -->
+                <div class="dash-panel" id="dashPanel-marketplace">
+                    <h3 class="dash-list-title" style="margin-top:0;">Edulink Marketplace</h3>
+                    <p class="auth-subtitle">Redeem with EduPoints, pay cash, or mix both — your choice at checkout.</p>
+                    <div class="reward-grid" id="marketplaceGrid"></div>
+ 
+                    <h3 class="dash-list-title">Order History</h3>
+                    <div class="dash-transactions-list" id="marketplaceOrders"></div>
+                    <p class="dash-empty-state" id="marketplaceOrdersEmpty" style="display:none;">No orders yet.</p>
+                </div>
+ 
+                <!-- INSTITUTION PANEL (institution accounts only) -->
+                <div class="dash-panel" id="dashPanel-institution">
+                    <h3 class="dash-list-title" style="margin-top:0;">Institution Analytics</h3>
+                    <div id="institutionStats"></div>
+ 
+                    <h3 class="dash-list-title">Top Contributors From Your School</h3>
+                    <div class="leaderboard-list" id="institutionTopContributors"></div>
+ 
+                    <div class="dash-upload-card" style="margin-top:2rem;">
+                        <h3>Publish official course material</h3>
+                        <p class="auth-subtitle">Goes live instantly as verified content — no review needed, doesn't earn EduPoints.</p>
+                        <form id="institutionUploadForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="instTitle">Title</label>
+                                    <input type="text" id="instTitle" placeholder="Official Course Syllabus" required>
+                                    <span class="error-msg">Please add a title.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="instSubject">Subject</label>
+                                    <input type="text" id="instSubject" placeholder="Mathématiques..." required>
+                                    <span class="error-msg">Please add a subject.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="instType">Resource Type</label>
+                                    <select id="instType" required>
+                                        <option value="">Select type...</option>
+                                        <option value="Cours Complet">Cours Complet</option>
+                                        <option value="Guide Officiel">Guide Officiel</option>
+                                        <option value="Sujet Corrigé">Sujet Corrigé</option>
+                                        <option value="Exercices">Exercices</option>
+                                    </select>
+                                    <span class="error-msg">Please choose a type.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="instFile">File</label>
+                                <input type="file" id="instFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" required>
+                                <span class="error-msg">Please attach a file.</span>
+                            </div>
+                            <div class="auth-form-note"><span class="auth-alert" id="institutionUploadAlert"></span></div>
+                            <button type="submit" class="btn btn-primary">Publish</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Your Published Materials</h3>
+                    <div class="dash-catalog-grid" id="institutionMaterialsGrid"></div>
+ 
+                    <div class="dash-upload-card" style="margin-top:2rem;">
+                        <h3>Post an announcement</h3>
+                        <form id="institutionAnnounceForm" novalidate>
+                            <div class="form-group">
+                                <label for="instAnnounceTitle">Title</label>
+                                <input type="text" id="instAnnounceTitle" placeholder="Midterm exam schedule posted" required>
+                                <span class="error-msg">Please add a title.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="instAnnounceMessage">Message</label>
+                                <input type="text" id="instAnnounceMessage" placeholder="Short message shown in the catalog banner...">
+                            </div>
+                            <div class="auth-form-note"><span class="auth-alert" id="institutionAnnounceAlert"></span></div>
+                            <button type="submit" class="btn btn-primary">Publish Announcement</button>
+                        </form>
+                    </div>
+                </div>
+ 
+                <!-- RECRUITING PANEL (recruiter accounts only) -->
+                <div class="dash-panel" id="dashPanel-recruiting">
+                    <div class="dash-guard-card" id="recruiterLockedNotice" style="display:none;">
+                        <div class="box-icon">🔒</div>
+                        <h2>Your recruiter plan isn't active</h2>
+                        <p>Contact the Edulink admin to activate paid access to the contributor directory.</p>
+                    </div>
+                    <div id="recruiterDirectoryWrap">
+                        <h3 class="dash-list-title" style="margin-top:0;">Contributor Directory</h3>
+                        <p class="auth-subtitle">Browse students and teachers ranked by reputation. Click a profile for details.</p>
+                        <input type="text" id="recruiterSearch" class="dash-search-input" placeholder="🔍 Search by name or school...">
+                        <div class="leaderboard-list" id="recruiterDirectoryList" style="margin-top:1.2rem;"></div>
+                    </div>
+                </div>
+ 
+                <!-- MODERATION PANEL (moderators only — hidden for everyone else) -->
+                <div class="dash-panel" id="dashPanel-moderation">
+                    <div class="dash-upload-card">
+                        <h3>Add a resource directly to the catalog</h3>
+                        <p class="auth-subtitle">Published instantly, no review needed — for official or partner content. Doesn't earn EduPoints (it's platform-published).</p>
+                        <form id="adminAddForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="adminTitle">Title</label>
+                                    <input type="text" id="adminTitle" placeholder="Guide Officiel Baccalauréat" required>
+                                    <span class="error-msg">Please give this resource a title.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminSubject">Subject</label>
+                                    <input type="text" id="adminSubject" placeholder="Toutes matières, Chimie..." required>
+                                    <span class="error-msg">Please add a subject.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminType">Resource Type</label>
+                                    <select id="adminType" required>
+                                        <option value="">Select type...</option>
+                                        <option value="Fiche de révision">Fiche de révision</option>
+                                        <option value="Résumé">Résumé</option>
+                                        <option value="Sujet Corrigé">Sujet Corrigé</option>
+                                        <option value="Cours Complet">Cours Complet</option>
+                                        <option value="Exercices">Exercices</option>
+                                        <option value="Guide Officiel">Guide Officiel</option>
+                                    </select>
+                                    <span class="error-msg">Please choose a resource type.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminFile">File</label>
+                                <input type="file" id="adminFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" required>
+                                <span class="error-msg">Please attach a file.</span>
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="adminAddAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Directly</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title" style="margin-top:0;">Pending Approval</h3>
+                    <p class="auth-subtitle">Review each upload and set how many EduPoints it earns before approving.</p>
+                    <div class="dash-catalog-grid" id="moderationPendingGrid"></div>
+                    <p class="dash-empty-state" id="moderationPendingEmpty" style="display:none;">Nothing pending review.</p>
+ 
+                    <h3 class="dash-list-title">Live Catalog</h3>
+                    <div class="dash-catalog-grid" id="moderationLiveGrid"></div>
+ 
+                    <!-- REWARD CATALOG MANAGEMENT (admin only) -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add a reward</h3>
+                        <p class="auth-subtitle">Add a new item to the Reward Catalog that users can redeem with EduPoints.</p>
+                        <form id="adminRewardForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="rewardName">Reward Name</label>
+                                    <input type="text" id="rewardName" placeholder="Book Voucher" required>
+                                    <span class="error-msg">Please name the reward.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rewardIcon">Icon (emoji)</label>
+                                    <input type="text" id="rewardIcon" placeholder="📚" maxlength="4">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rewardCategory">Category</label>
+                                    <input type="text" id="rewardCategory" placeholder="Books, Tech, Vouchers..." required>
+                                    <span class="error-msg">Please add a category.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rewardCost">Cost (EduPoints)</label>
+                                    <input type="number" id="rewardCost" min="1" step="5" value="100" required>
+                                    <span class="error-msg">Enter a positive points cost.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rewardDescription">Description</label>
+                                <input type="text" id="rewardDescription" placeholder="Redeemable at partner bookstores...">
+                            </div>
+                            <div class="form-group">
+                                <label for="rewardSponsor">Sponsor (optional)</label>
+                                <select id="rewardSponsor"></select>
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="adminRewardAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Reward</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Reward Catalog</h3>
+                    <div class="reward-grid" id="adminRewardsGrid"></div>
+ 
+                    <!-- SPONSOR MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add a sponsor</h3>
+                        <p class="auth-subtitle">Partners can be linked to rewards and announcements as sponsors.</p>
+                        <form id="adminSponsorForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="sponsorName">Sponsor Name</label>
+                                    <input type="text" id="sponsorName" placeholder="Librairie Al Kitab" required>
+                                    <span class="error-msg">Please name the sponsor.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sponsorCategory">Category</label>
+                                    <select id="sponsorCategory">
+                                        <option value="Bookstore">Bookstore</option>
+                                        <option value="Printing Center">Printing Center</option>
+                                        <option value="Coffee Shop">Coffee Shop</option>
+                                        <option value="Computer Store">Computer Store</option>
+                                        <option value="Educational Platform">Educational Platform</option>
+                                        <option value="Stationery Shop">Stationery Shop</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sponsorIcon">Icon (emoji)</label>
+                                    <input type="text" id="sponsorIcon" placeholder="📚" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="adminSponsorAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Sponsor</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Sponsors</h3>
+                    <div class="reward-grid" id="adminSponsorsGrid"></div>
+ 
+                    <!-- ADVERTISEMENT MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Publish an ad</h3>
+                        <p class="auth-subtitle">Education-related ads only. Hidden automatically from Premium users.</p>
+                        <form id="adminAdForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="adTitle">Title</label>
+                                    <input type="text" id="adTitle" placeholder="Summer Scholarship Program" required>
+                                    <span class="error-msg">Please add a title.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adCategory">Category</label>
+                                    <select id="adCategory" required>
+                                        <option value="">Select category...</option>
+                                        <option value="Training Center">Training Center</option>
+                                        <option value="Scholarship">Scholarship</option>
+                                        <option value="Internship Offer">Internship Offer</option>
+                                        <option value="Educational Event">Educational Event</option>
+                                        <option value="Bookstore">Bookstore</option>
+                                        <option value="Language School">Language School</option>
+                                    </select>
+                                    <span class="error-msg">Please choose a category.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adIcon">Icon (emoji)</label>
+                                    <input type="text" id="adIcon" placeholder="📢" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="adDescription">Description</label>
+                                <input type="text" id="adDescription" placeholder="Applications open until August 30th...">
+                            </div>
+                            <div class="form-group">
+                                <label for="adLink">Link URL</label>
+                                <input type="text" id="adLink" placeholder="https://...">
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="adminAdAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Ad</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Advertisements</h3>
+                    <div class="reward-grid" id="adminAdsGrid"></div>
+ 
+                    <!-- FEATURED CONTENT / ANNOUNCEMENTS MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add featured content / announcement</h3>
+                        <p class="auth-subtitle">Shown in a banner at the top of the Catalog for every user.</p>
+                        <form id="adminAnnounceForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="announceTitle">Title</label>
+                                    <input type="text" id="announceTitle" placeholder="New Baccalauréat Guide Available" required>
+                                    <span class="error-msg">Please add a title.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="announceType">Type</label>
+                                    <select id="announceType">
+                                        <option value="announcement">Announcement</option>
+                                        <option value="resource">Official Resource</option>
+                                        <option value="sponsored">Sponsored Content</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="announceIcon">Icon (emoji)</label>
+                                    <input type="text" id="announceIcon" placeholder="📣" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="announceMessage">Message</label>
+                                <input type="text" id="announceMessage" placeholder="Short description shown in the banner...">
+                            </div>
+                            <div class="form-group">
+                                <label for="announceLink">Link URL (optional)</label>
+                                <input type="text" id="announceLink" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label for="announceSponsor">Sponsor (optional)</label>
+                                <select id="announceSponsor"></select>
+                            </div>
+                            <div class="auth-form-note">
+                                <span class="auth-alert" id="adminAnnounceAlert"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Featured Content & Announcements</h3>
+                    <div class="reward-grid" id="adminAnnounceGrid"></div>
+ 
+                    <!-- INSTITUTION PARTNER MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add an institution partner</h3>
+                        <p class="auth-subtitle">Creates a login for a university/school partner with its own dashboard.</p>
+                        <form id="adminInstForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="instName">Institution Name</label>
+                                    <input type="text" id="instName" placeholder="INSAT" required>
+                                    <span class="error-msg">Please name the institution.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="instTypeSelect">Type</label>
+                                    <select id="instTypeSelect">
+                                        <option value="University">University</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Institute">Institute</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="instEmail">Login Email</label>
+                                    <input type="email" id="instEmail" placeholder="partner@insat.tn" required>
+                                    <span class="error-msg">Please enter a valid email.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="instPassword">Login Password</label>
+                                    <input type="text" id="instPassword" placeholder="At least 6 characters" required minlength="6">
+                                    <span class="error-msg">At least 6 characters.</span>
+                                </div>
+                            </div>
+                            <div class="auth-form-note"><span class="auth-alert" id="adminInstAlert"></span></div>
+                            <button type="submit" class="btn btn-primary">Create Institution Account</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Institution Partners</h3>
+                    <div class="reward-grid" id="adminInstGrid"></div>
+ 
+                    <!-- RECRUITER ACCOUNT MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add a recruiter account</h3>
+                        <p class="auth-subtitle">Creates a paid recruiter login with access to the contributor directory.</p>
+                        <form id="adminRecForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="recCompany">Company Name</label>
+                                    <input type="text" id="recCompany" placeholder="TechCorp Tunisia" required>
+                                    <span class="error-msg">Please name the company.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recEmail">Login Email</label>
+                                    <input type="email" id="recEmail" placeholder="recruiter@techcorp.tn" required>
+                                    <span class="error-msg">Please enter a valid email.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recPassword">Login Password</label>
+                                    <input type="text" id="recPassword" placeholder="At least 6 characters" required minlength="6">
+                                    <span class="error-msg">At least 6 characters.</span>
+                                </div>
+                            </div>
+                            <div class="auth-form-note"><span class="auth-alert" id="adminRecAlert"></span></div>
+                            <button type="submit" class="btn btn-primary">Create Recruiter Account</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Recruiter Accounts</h3>
+                    <div class="reward-grid" id="adminRecGrid"></div>
+ 
+                    <!-- MARKETPLACE PRODUCT MANAGEMENT -->
+                    <div class="dash-upload-card" style="margin-top:3rem;">
+                        <h3>Add a marketplace product</h3>
+                        <p class="auth-subtitle">Users can redeem with points, cash, or a mix of both.</p>
+                        <form id="adminMpForm" novalidate>
+                            <div class="dash-form-grid">
+                                <div class="form-group">
+                                    <label for="mpName">Product Name</label>
+                                    <input type="text" id="mpName" placeholder="Edulink Hoodie" required>
+                                    <span class="error-msg">Please name the product.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpIcon">Icon (emoji)</label>
+                                    <input type="text" id="mpIcon" placeholder="🧥" maxlength="4">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpCategory">Category</label>
+                                    <input type="text" id="mpCategory" placeholder="Merchandise, Tech...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpPointsCost">Points Cost (full)</label>
+                                    <input type="number" id="mpPointsCost" min="1" step="10" value="200" required>
+                                    <span class="error-msg">Enter a positive value.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpCashPrice">Cash Price DT (full)</label>
+                                    <input type="number" id="mpCashPrice" min="1" step="1" value="30" required>
+                                    <span class="error-msg">Enter a positive value.</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mpDescription">Description</label>
+                                <input type="text" id="mpDescription" placeholder="Premium embroidered hoodie...">
+                            </div>
+                            <div class="auth-form-note"><span class="auth-alert" id="adminMpAlert"></span></div>
+                            <button type="submit" class="btn btn-primary">Add Product</button>
+                        </form>
+                    </div>
+ 
+                    <h3 class="dash-list-title">Marketplace Products</h3>
+                    <div class="reward-grid" id="adminMpGrid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="f-logo">Edu<span class="logo-highlight">link</span></span>
+                <p>Connecting Minds, Empowering Futures.</p>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2026 Edulink. All rights reserved. Supporting academic growth across Tunisia.</p>
+            </div>
+        </div>
+    </footer>
+ 
+    <!-- AUTH MODAL (same as index.html, for re-login if session expires) -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+            <button type="button" class="auth-close" id="authClose" aria-label="Close">&times;</button>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="signup" id="tabSignup">Sign Up</button>
+                <button type="button" class="auth-tab" data-tab="login" id="tabLogin">Log In</button>
+            </div>
+            <div class="auth-panel active" id="panel-signup">
+                <h3 id="authModalTitle">Create your Edulink account</h3>
+                <p class="auth-subtitle">Free forever. Start browsing or sharing resources in seconds.</p>
+                <div class="auth-role-toggle" id="signupRoleToggle">
+                    <button type="button" class="role-btn active" data-role="student">🎓 Student</button>
+                    <button type="button" class="role-btn" data-role="teacher">💼 Tutor / Teacher</button>
+                </div>
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label for="suName">Full Name</label>
+                        <input type="text" id="suName" name="name" autocomplete="name" placeholder="Elaa Azouzi" required>
+                        <span class="error-msg">Please enter your full name.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suEmail">Email Address</label>
+                        <input type="email" id="suEmail" name="username" autocomplete="username" placeholder="elaa@edulink.tn" required>
+                        <span class="error-msg">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suSchool">School / University</label>
+                        <input type="text" id="suSchool" name="organization" autocomplete="organization" placeholder="INSAT, IPEIT, Lycée Pilote..." required>
+                        <span class="error-msg">Please tell us where you study or teach.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suPassword">Password</label>
+                        <input type="password" id="suPassword" name="new-password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+                        <span class="error-msg">Password must be at least 8 characters.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="suPasswordConfirm">Confirm Password</label>
+                        <input type="password" id="suPasswordConfirm" name="confirm-password" autocomplete="new-password" placeholder="Re-enter your password" required>
+                        <span class="error-msg">Passwords do not match.</span>
+                    </div>
+                    <div class="auth-form-note">
+                        <span class="auth-alert" id="signupAlert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+                <p class="auth-switch-text">Already have an account? <button type="button" class="auth-switch-link" data-switch="login">Log in</button></p>
+            </div>
+            <div class="auth-panel" id="panel-login">
+                <h3>Welcome back</h3>
+                <p class="auth-subtitle">Log in to access your catalog, uploads, and earnings.</p>
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="liEmail">Email Address</label>
+                        <input type="email" id="liEmail" name="username" autocomplete="username" placeholder="elaa@edulink.tn" required>
+                        <span class="error-msg">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="liPassword">Password</label>
+                        <input type="password" id="liPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+                        <span class="error-msg">Please enter your password.</span>
+                    </div>
+                    <div class="auth-form-note">
+                        <span class="auth-alert" id="loginAlert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                </form>
+                <p class="auth-switch-text">New to Edulink? <button type="button" class="auth-switch-link" data-switch="signup">Create an account</button></p>
+            </div>
+            <div class="auth-panel" id="panel-success">
+                <div class="auth-success-icon">✓</div>
+                <h3 id="authSuccessTitle">You're all set!</h3>
+                <p class="auth-subtitle" id="authSuccessText">Welcome to Edulink.</p>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
